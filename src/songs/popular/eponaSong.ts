@@ -2,7 +2,7 @@ import type { Song } from "../../types";
 
 export const song: Song = {
   title: "Epona's Song",
-  flutes: ["D4", "E4", "G4", "A4"],
+  flutes: ["D4", "E4", "G4", "A4", "5A4"],
   time: 3,
   transpose: 2,
   notes: [

@@ -14,17 +14,18 @@
 import { semitonesAbove } from "./notes";
 
 /** Six holes, top to bottom: true = covered. */
-type Booleanish = boolean | null;  // null = variable (half-hole, cross-finger, etc.)
+type Booleanish = boolean | null | undefined;  // null = variable (half-hole, cross-finger, etc.)
 export type Holes = readonly [Booleanish, Booleanish, Booleanish, Booleanish, Booleanish, Booleanish];
 
 const X = true;  // covered
 const V = null; // variable (half-hole, cross-finger, etc.)
+const U = undefined;
 const O = false; // open
 
 /** The fingering chart, by semitones above the flute's key. */
 export const FINGERINGS: Readonly<Record<number, Holes>> = {
   0:  [X, X, X,  X, X, X], // the key note (root)
-  1:  [X, X, X,  X, X, V], // minor Second
+  1:  [X, X, X,  X, X, U], // minor Second
   2:  [X, X, X,  X, X, V], // major Second
   3:  [X, X, X,  X, X, O], // minor third
   4:  [X, X, X,  X, O, X], // major third
@@ -44,7 +45,7 @@ export const FINGERINGS: Readonly<Record<number, Holes>> = {
 /** The fingering chart, by semitones above the flute's key. */
 export const FIVE_FINGERINGS: Readonly<Record<number, Holes>> = {
   0:  [X, X, X,  X, X, X], // the key note (root)
-  1:  [X, X, X,  X, X, V], // minor Second
+  1:  [X, X, X,  X, X, U], // minor Second
   2:  [X, X, X,  X, X, V], // major Second
   3:  [X, X, X,  X, X, O], // minor third
   4:  [X, X, X,  X, O, X], // major third

@@ -2,7 +2,7 @@ import type { Song } from "../../types";
 
 export const song: Song = {
   title: "Song of Storms",
-  flutes: ["D4"],
+  flutes: ["D4","5A4"],
   time: 3,
   transpose: 0,
   notes: [

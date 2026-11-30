@@ -153,7 +153,5 @@ export const song: Song = {
     { note: "A3", beats: 0.5 },
     
     { note: "B3", beats: 1.5 },
-    
-    
   ]
 }

@@ -56,6 +56,10 @@ const TRILL_HELP = "Trill: while holding this note, quickly flutter a finger on 
 const HALF_HOLE_HELP =
   "Half-hole: cover only part of this hole. How much varies from flute to flute, so check your flute's chart or adjust until the note sounds right.";
 
+
+const QUARTER_HOLE_HELP =
+  "Quarter-hole: cover most of this hole. How much varies from flute to flute, so check your flute's chart or adjust until the note sounds right.";
+
 // The flute, top to bottom: a body rounded at the top, and six holes in two groups of three
 const HOLE_Y = [40, 56, 72, 96, 112, 128];
 
@@ -69,6 +73,10 @@ function FluteDrawing({ holes, trill, label, five }: { holes: Holes; trill: bool
           <stop offset="50%" className="half-hole-dark" />
           <stop offset="50%" className="half-hole-light" />
         </linearGradient>
+        <linearGradient id="quarter-hole">
+          <stop offset="75%" className="quarter-hole-dark" />
+          <stop offset="25%" className="quarter-hole-light" />
+        </linearGradient>
       </defs>
       <path className="flute-body" d="M8,140 V18 A12,12 0 0 1 32,18 V140 Z" />
       {trill && (
@@ -80,7 +88,11 @@ function FluteDrawing({ holes, trill, label, five }: { holes: Holes; trill: bool
         </g>
       )}
       {holes.map((isCovered, i) =>
-        !(five && i === 0) ? ( isCovered === null ? (
+        !(five && i === 0) ? ( isCovered === undefined ? (
+          <circle key={i} cx={20} cy={HOLE_Y[i]} r={6} className="hole-variable-q help">
+            <title>{QUARTER_HOLE_HELP}</title>
+          </circle>
+        ) : isCovered === null ? (
           <circle key={i} cx={20} cy={HOLE_Y[i]} r={6} className="hole-variable help">
             <title>{HALF_HOLE_HELP}</title>
           </circle>

@@ -128,6 +128,10 @@ main { padding: 24px; }
 .half-hole-dark { stop-color: var(--hole-covered); }
 .half-hole-light { stop-color: var(--hole-open); }
 
+.hole-variable-q { fill: url(#quarter-hole); }
+.quarter-hole-dark { stop-color: var(--hole-covered); }
+.quarter-hole-light { stop-color: var(--hole-open); }
+
 /* A held note: a bar stretching from the block across the rest of its beats */
 .hold {
   flex: 1;
