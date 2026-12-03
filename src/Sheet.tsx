@@ -17,19 +17,24 @@ export default function Sheet({ song, flute, title = song.title }: { song: Song;
         {transposeLabel(song) && <span className="flute-key"> · {transposeLabel(song)}</span>}
       </h2>
       <div className="bars" style={{ "--bar-beats": song.time } as React.CSSProperties}>
-        {toBars(song.notes, song.time).map((bar, b) => (
-          <div className="bar" key={b}>
-            {bar.map((n, i) => (
-              <div
-                className={`beat-span${n.tiedIn ? "" : " starts-note"}`}
-                key={i}
-                style={{ width: `calc(var(--beat) * ${n.beats})` }}
-              >
-                <BeatSpan n={n} flute={flute} />
-              </div>
-            ))}
-          </div>
-        ))}
+        {toBars(song.notes, song.time).map((bar, b) => {
+          // "ignore" beats count toward the bar but aren't drawn, so the bar is that much narrower
+          const ignored = bar.reduce((sum, n) => sum + (n.note === "ignore" ? n.beats : 0), 0);
+          if (ignored === song.time) return null;
+          return (
+            <div className="bar" key={b} style={ignored ? ({ "--bar-beats": song.time - ignored } as React.CSSProperties) : undefined}>
+              {bar.filter((n) => n.note !== "ignore").map((n, i) => (
+                <div
+                  className={`beat-span${n.tiedIn ? "" : " starts-note"}`}
+                  key={i}
+                  style={{ width: `calc(var(--beat) * ${n.beats})` }}
+                >
+                  <BeatSpan n={n} flute={flute} />
+                </div>
+              ))}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

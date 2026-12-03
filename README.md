@@ -15,7 +15,7 @@ Songs live in `src/songs/`, one file each. To add one, copy an existing file and
 
 - `title`: shown at the top of each sheet.
 - `flutes`: the keys of the flutes to make sheets for, such as `"A4"` or `"F#4"`. You get one sheet per flute. Add `"5"` in front of the key for a five-hole flute.
-- `notes`: `{ note: "C#5", beats: 2 }` and so on. Use `"rest"` for a rest. Use `"repeat"` to go back to the beginning. Beats must be whole numbers. You can add an optional `trill: true` attribute if the note can be trilled.
+- `notes`: `{ note: "C#5", beats: 2 }` and so on. Use `"rest"` for a rest. Use `"repeat"` to go back to the beginning. Use `"ignore"` for beats that count toward the bar but aren't drawn and take no room, such as filling out a single bar of 2/4 in a 4/4 song (`{ note: "ignore", beats: 2 }`). Beats must be whole numbers. You can add an optional `trill: true` attribute if the note can be trilled.
 - `time`: beats to a bar, `4` (4/4), `3` (3/4), `6` (6/8).
 - `transpose`: move every note before charting: a number of semitones (`2` = up a whole step, `-1` = down a half step), or `{ from: "E4", to: "G4" }` to move a tune written for one flute onto another with the same fingerings. `0` plays it as written.
 

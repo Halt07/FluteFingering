@@ -1,0 +1,110 @@
+import type { Song } from "../../types";
+
+export const song: Song = {
+  title: "Concerning Hobbits",
+  flutes: ["A4", "D4", "G4"],
+  time: 4,
+  transpose: 1,
+  notes: [
+    { note: "D5", beats: 0.25 },
+    { note: "E5", beats: 0.25 },
+    { note: "F#5", beats: 0.5 },
+    { note: "rest", beats: 1.5 },
+    { note: "F#5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "F#5", beats: 0.5 },
+
+    { note: "A5", beats: 0.5 },
+    { note: "E5", beats: 0.5 },
+    { note: "D5", beats: 0.5 },
+    { note: "E5", beats: 0.5 },
+    { note: "rest", beats: 2 },
+
+    { note: "A4", beats: 0.25 },
+    { note: "B4", beats: 0.25 },
+    { note: "C#5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "C#5", beats: 1 },
+    { note: "D5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "B4", beats: 0.5 },
+
+    { note: "F#4", beats: 1 },
+    { note: "rest", beats: 0.5 },
+    { note: "A4", beats: 0.5 },
+    { note: "E4", beats: 1 },
+    { note: "rest", beats: 1 },
+    // weird change to 2/4 time for 1 measure
+    { note: "rest", beats: 1 },
+    { note: "A4", beats: 0.5 },
+    { note: "C5", beats: 0.5 },
+    { note: "ignore", beats: 2 },
+    //return to 4/4
+
+    { note: "D5", beats: 0.25 },
+    { note: "E5", beats: 0.25 },
+    { note: "F#5", beats: 0.5 },
+    { note: "rest", beats: 1.5 },
+    { note: "F#5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "A5", beats: 0.5 },
+
+    { note: "F#5", beats: 0.5 },
+    { note: "E5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "D5", beats: 0.5 },
+    { note: "E5", beats: 0.5 },
+    { note: "C#5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "D5", beats: 0.25 },
+    { note: "C#5", beats: 0.25 },
+
+    { note: "B4", beats: 4 },
+
+    { note: "D5", beats: 1.5 },
+    { note: "C#5", beats: 2 },
+    { note: "B4", beats: 0.5 },
+
+    { note: "F#4", beats: 1.5 },
+    { note: "G4", beats: 0.25 },
+    { note: "F#4", beats: 0.25 },
+    { note: "E4", beats: 1.5 },
+    { note: "D4", beats: 0.25 },
+    { note: "E4", beats: 0.25 },
+
+    { note: "F#4", beats: 3 },
+    { note: "rest", beats: 0.5 },
+    { note: "F#4", beats: 0.25 },
+    { note: "G4", beats: 0.25 },
+
+    { note: "A4", beats: 2 },
+    { note: "E4", beats: 2 },
+
+    { note: "D5", beats: 0.25 },
+    { note: "E5", beats: 0.25 },
+    { note: "F#5", beats: 0.5 },
+    { note: "rest", beats: 1.5 },
+    { note: "F#5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "F#5", beats: 0.5 },
+
+    { note: "E5", beats: 0.25 },
+    { note: "F#5", beats: 0.25 },
+    { note: "G#5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "G#5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "G#5", beats: 0.5 },
+    { note: "rest", beats: 0.5 },
+    { note: "G#5", beats: 0.5 },
+
+    { note: "F#5", beats: 0.25 },
+    { note: "G#5", beats: 0.25 },
+    { note: "A#5", beats: 1.5 },
+    { note: "A#5", beats: 0.5 },
+    { note: "A#5", beats: 1 },
+    { note: "A#5", beats: 0.5 },
+
+    { note: "A#5", beats: 4 },
+  ],
+};

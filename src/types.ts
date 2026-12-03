@@ -5,11 +5,12 @@ type Octave = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export type FluteKeys = `${"5"|""}${"A"|"B"|"C"|"D"|"E"|"F"|"G"}${Octave}`
 
-export const NON_NOTES = ["rest", "repeat"]
+/** "ignore" counts toward the bar but isn't drawn and takes no room (for a short bar, like one bar of 2/4 in a 4/4 song). */
+export const NON_NOTES = ["rest", "repeat", "ignore"]
 
 export type Noteish = (typeof NON_NOTES)[number]
 
-/** A note name plus its octave ("A4", "Bb4", "C#5"), or "rest". */
+/** A note name plus its octave ("A4", "Bb4", "C#5"), or "rest", "repeat" or "ignore". */
 export type Note = `${NoteName}${Octave}` | Noteish;
 
 /** One note of the tune: a note name ("A4", "Bb4", "C#5") or "rest", and how many beats it lasts. */
