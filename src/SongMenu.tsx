@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { CATEGORIES, SONGS, type SongEntry } from "./songs";
+import { CATEGORIES, SONGS, subcategoriesOf, type SongEntry } from "./songs";
 
 /**
  * The ♪ before a song's title: click it for the list of songs. Songs in a category folder
  * (Christmas, ...) are under that category, in a second list that opens beside it; songs not in
- * a folder are listed after the categories.
+ * a folder are listed after the categories. A folder inside a category folder is a subcategory,
+ * with its own list that opens beside the category's (its subcategories first, then its songs).
  */
 export default function SongMenu({ current, onChoose }: { current: string; onChoose: (id: string) => void }) {
   const [open, setOpen] = useState(false);
-  const currentCategory = SONGS.find((s) => s.id === current)?.category ?? null;
+  const currentEntry = SONGS.find((s) => s.id === current);
+  const currentCategory = currentEntry?.category ?? null;
+  const currentSubcategory = currentEntry?.subcategory ?? null;
   // The category whose songs are showing; starts on the current song's, so it's easy to pick a neighbor
   const [category, setCategory] = useState<string | null>(null);
+  // The subcategory (inside `category`) whose songs are showing
+  const [subcategory, setSubcategory] = useState<string | null>(null);
   const menu = useRef<HTMLSpanElement>(null);
 
   // Close on a click anywhere else, or on Escape
@@ -32,6 +37,7 @@ export default function SongMenu({ current, onChoose }: { current: string; onCho
 
   const toggle = () => {
     setCategory(currentCategory);
+    setSubcategory(currentSubcategory);
     setOpen(!open);
   };
   const choose = (id: string) => {
@@ -66,21 +72,58 @@ export default function SongMenu({ current, onChoose }: { current: string; onCho
       {open && (
         <ul className="song-menu">
           {CATEGORIES.map((c) => (
-            <li key={c} className="song-menu-category" onMouseEnter={() => setCategory(c)}>
+            <li
+              key={c}
+              className="song-menu-category"
+              onMouseEnter={() => {
+                // Moving to another category closes the last one's open subcategory
+                if (c !== category) setSubcategory(null);
+                setCategory(c);
+              }}
+            >
               <button
                 type="button"
                 className={`song-menu-item${c === category ? " open" : ""}${c === currentCategory ? " current" : ""}`}
                 aria-expanded={c === category}
                 // A tap (no hover on touch screens) opens or closes it
-                onClick={() => setCategory(c === category ? null : c)}
+                onClick={() => {
+                  setCategory(c === category ? null : c);
+                  setSubcategory(null);
+                }}
               >
                 {c} <span className="song-menu-arrow">▸</span>
               </button>
-              {c === category && <ul className="song-menu song-submenu">{SONGS.filter((s) => s.category === c).map((s) => songItem(s))}</ul>}
+              {c === category && (
+                <ul className="song-menu song-submenu">
+                  {subcategoriesOf(c).map((sub) => (
+                    <li key={sub} className="song-menu-category" onMouseEnter={() => setSubcategory(sub)}>
+                      <button
+                        type="button"
+                        className={`song-menu-item${sub === subcategory ? " open" : ""}${c === currentCategory && sub === currentSubcategory ? " current" : ""}`}
+                        aria-expanded={sub === subcategory}
+                        onClick={() => setSubcategory(sub === subcategory ? null : sub)}
+                      >
+                        {sub} <span className="song-menu-arrow">▸</span>
+                      </button>
+                      {sub === subcategory && (
+                        <ul className="song-menu song-submenu">
+                          {SONGS.filter((s) => s.category === c && s.subcategory === sub).map((s) => songItem(s))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                  {subcategoriesOf(c).length > 0 && <li className="song-menu-divider" role="separator" />}
+                  {/* Hovering a song straight in the category closes the open subcategory's list */}
+                  {SONGS.filter((s) => s.category === c && !s.subcategory).map((s) => songItem(s, () => setSubcategory(null)))}
+                </ul>
+              )}
             </li>
           ))}
           {CATEGORIES.length > 0 && <li className="song-menu-divider" role="separator" />}
-          {SONGS.filter((s) => !s.category).map((s) => songItem(s, () => setCategory(null)))}
+          {SONGS.filter((s) => !s.category).map((s) => songItem(s, () => {
+            setCategory(null);
+            setSubcategory(null);
+          }))}
         </ul>
       )}
     </span>

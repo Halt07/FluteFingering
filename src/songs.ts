@@ -1,6 +1,8 @@
 // Every song in src/songs/. Add a file there (export `song`, like the others) and it shows up in
 // the song list at the top of the page. Put it in a folder (src/songs/christmas/) to file it under
 // that category; the folder name becomes the category's name in the list ("christmas" → "Christmas").
+// A folder inside a category folder (src/songs/christmas/nativeStyleArrangements/) makes a
+// subcategory: its own list inside the category's ("Native Style Arrangements").
 
 import type { Song } from "./types";
 
@@ -11,6 +13,8 @@ export interface SongEntry {
   id: string;
   /** The folder it's in, as a name ("Christmas"), or null if it's straight in src/songs/. */
   category: string | null;
+  /** The folder inside the category's folder, as a name ("Native Style Arrangements"), or null if it's straight in the category. */
+  subcategory: string | null;
   song: Song;
 }
 
@@ -34,9 +38,15 @@ export const SONGS: SongEntry[] = Object.entries(files)
     const parts = path.replace(/^\.\/songs\//, "").replace(/\.ts$/, "").split("/");
     const id = parts[parts.length - 1];
     const category = parts.length > 1 ? categoryName(parts[0]) : null;
-    return { id, category, song: file.song };
+    const subcategory = parts.length > 2 ? categoryName(parts[1]) : null;
+    return { id, category, subcategory, song: file.song };
   })
   .sort((a, b) => a.song.title.localeCompare(b.song.title));
 
 /** The categories that have songs, by name. */
 export const CATEGORIES: string[] = [...new Set(SONGS.flatMap((s) => (s.category ? [s.category] : [])))].sort();
+
+/** The subcategories inside `category`, by name. */
+export function subcategoriesOf(category: string): string[] {
+  return [...new Set(SONGS.flatMap((s) => (s.category === category && s.subcategory ? [s.subcategory] : [])))].sort();
+}
